@@ -1,33 +1,105 @@
 <!doctype html>
 <html lang="en-GB">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Henry Ashton</title>
-  <meta name="description" content="Henry Ashton: career summary, results, research and education.">
-  <link rel="canonical" href="https://www.henryashton.dev/">
-  <meta property="og:type" content="profile">
-  <meta property="og:title" content="Henry Ashton">
-  <meta property="og:url" content="https://www.henryashton.dev/">
-  <!-- Never a face: link previews show this with no caption (docs/decisions.md #24). -->
-  <meta property="og:image" content="https://www.henryashton.dev/assets/og-image.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="The initials HA beside the name Henry Ashton">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/assets/site.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Henry Ashton</title>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/courier-prime-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<meta name="description" content="Software developer in London building data platforms and AI tooling for investors, after ten years at an EM equity hedge fund.">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Henry Ashton · Software developer">
+<meta property="og:description" content="Data platforms and AI tooling for investors, after ten years at an EM equity hedge fund.">
+<!-- Never a face: link previews show this with no caption (docs/decisions.md #24). -->
+<meta property="og:image" content="https://www.henryashton.dev/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Henry Ashton, Software developer, London">
+<meta property="og:url" content="https://www.henryashton.dev/">
+<link rel="canonical" href="https://www.henryashton.dev/">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Henry Ashton","jobTitle":"Software developer","url":"https://www.henryashton.dev/","address":{"@type":"PostalAddress","addressLocality":"London","addressCountry":"GB"}}
+</script>
 </head>
 <body>
-  <main>
-    <h1>Henry Ashton</h1>
-    <figure class="face">
-      <img src="/img/henry-ashton.jpg" alt="Henry Ashton" width="256" height="256" aria-describedby="face-caption">
-      <figcaption id="face-caption">Not Henry: an AI-generated stand-in, different every time the page loads.</figcaption>
-    </figure>
-    <p class="lede">Placeholder landing page. The real summary of career, results, research and education will replace this.</p>
+<a class="skip" href="#main">Skip to content</a>
+<main id="main" class="col">
+  <header class="top"><a class="home" href="/">Henry Ashton</a><nav><a href="/login.html">Sign in</a></nav></header>
 
-    <h2>Detailed role write-ups</h2>
-    <p>Write-ups of each role and project are available on request: <a href="/login.html">sign in with your email</a> to read them.</p>
-  </main>
+  <div class="intro">
+    <img src="/img/henry-ashton.jpg" alt="Henry Ashton" aria-describedby="face-cap" width="96" height="96">
+    <div>
+      <h1>Henry Ashton</h1>
+      <p class="tag">Software developer, London</p>
+      <p class="cap" id="face-cap">This face is AI-generated and changes on every visit. It isn't me.</p>
+    </div>
+  </div>
+
+  <div class="lead">
+    <p>I build serverless data platforms and AI-assisted tooling for alternative data, the datasets equity investors use to forecast company revenue.</p>
+    <p>Before that I spent ten years at an emerging-markets equity hedge fund, starting in operations and finishing as Head of Portfolio Construction on the investment committee. I left to research how to detect fraudulent financial statements, which led to a UCL PhD on how manipulative strategies emerge in AI trading agents.</p>
+  </div>
+
+  <h2>Experience</h2>
+  <div class="job">
+    <div class="head">Senior Engineer <span>· Alternative data startup</span></div>
+    <div class="when">May 2025 – now</div>
+    <p>Serverless data platform on AWS, crawler feedback platform, delivery pipeline and shared AI agent tooling.</p>
+    <p class="tools">Python, TypeScript, Go, SQL · PySpark, Polars · AWS (Lambda, ECS, Firehose, S3, Athena, DynamoDB, Glue) · Terraform, GitHub Actions, Docker</p>
+    <a href="/roles/alt-data.html">Read more</a>
+  </div>
+  <div class="job">
+    <div class="head">Structured Data Engineer <span>· Tradinghub</span></div>
+    <div class="when">Apr 2023 – Apr 2025</div>
+    <p>Onboarded clients onto a trade-surveillance product and built pipelines for their trade and order data.</p>
+    <p class="tools">C#, Python, SQL · JSON Schema</p>
+    <a href="/roles/tradinghub.html">Read more</a>
+  </div>
+  <div class="job">
+    <div class="head">PhD researcher, then postdoc <span>· UCL and University of Cambridge</span></div>
+    <div class="when">2017 – Mar 2023</div>
+    <p>A market simulation for training RL trading agents; characterising manipulation in AI systems.</p>
+    <p class="tools">Python, Rust, NumPy, PyTorch, TensorFlow, Keras</p>
+    <a href="/roles/research.html">Read more</a>
+  </div>
+  <div class="job">
+    <div class="head">Trade surveillance proof-of-concept engineer <span>· Macquarie</span></div>
+    <div class="when">Mar 2018 – Mar 2019</div>
+    <p>Communications, trade and building-access data in one view.</p>
+    <p class="tools">Python, pandas, SQLite</p>
+    <a href="/roles/macquarie.html">Read more</a>
+  </div>
+  <div class="job">
+    <div class="head">Operations to Head of Portfolio Construction <span>· Matterhorn Investment Management</span></div>
+    <div class="when">Jul 2007 – Jul 2017</div>
+    <p>Operations and risk, execution trading, equity research and portfolio construction at an EM equity hedge fund.</p>
+    <p class="tools">Excel VBA, PostgreSQL, MATLAB · Bloomberg, HOLT</p>
+    <a href="/roles/matterhorn.html">Read more</a>
+  </div>
+
+  <h2>Education</h2>
+  <ul class="plain small">
+    <li>PhD &amp; MRes, Financial Computing CDT, UCL <span class="muted">· EPSRC scholarship</span></li>
+    <li>MPhil Economics, Oxford <span class="muted">· ESRC studentship</span></li>
+    <li>MSc Forensic Accounting, Portsmouth <span class="muted">· Distinction</span></li>
+    <li>BSc Mathematics, Warwick <span class="muted">· First</span></li>
+  </ul>
+
+  <h2>Languages and tools</h2>
+  <ul class="plain small">
+    <li>Languages <span class="muted">· Python, TypeScript, Go, C#, SQL, VBA; some Rust and Scala</span></li>
+    <li>Data <span class="muted">· pandas, Polars, NumPy, PySpark, Pydantic, pytest, SQLite</span></li>
+    <li>Machine learning <span class="muted">· PyTorch, TensorFlow, Keras</span></li>
+    <li>Cloud and delivery <span class="muted">· AWS (Lambda, ECS, Firehose, S3, Athena, DynamoDB, Glue), Azure, Terraform, Docker, GitHub Actions</span></li>
+    <li>AI <span class="muted">· Agentic coding with Kiro</span></li>
+    <li>Markets <span class="muted">· Bloomberg, HOLT</span></li>
+  </ul>
+
+  <p class="small end"><a href="/login.html">Sign in with your email</a> for more details.</p>
+
+  <footer>Built on AWS with Terraform and GitHub Actions.</footer>
+</main>
 </body>
 </html>
