@@ -1,29 +1,30 @@
 <!doctype html>
 <html lang="en-GB">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sign in · Henry Ashton</title>
-  <meta name="robots" content="noindex">
-  <link rel="stylesheet" href="/assets/site.css">
-  <script src="/assets/login.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sign in · Henry Ashton</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/login.js" defer></script>
 </head>
 <body>
-  <main>
-    <h1>Read the detailed write-ups</h1>
-    <p class="lede">Enter your email address and you'll get a six-digit sign-in code.</p>
-
-    <p id="expired" class="notice" role="alert" hidden>Please request a new code.</p>
-    <p id="invalid" class="notice" role="alert" hidden>That doesn't look like an email address. Please check it and try again.</p>
-
+<a class="skip" href="#main">Skip to content</a>
+<main id="main" class="col">
+  <header class="top"><a class="home" href="/">Henry Ashton</a></header>
+  <div class="page">
+    <h1>Sign in</h1>
+    <p id="expired" class="notice sub" role="alert" hidden>Please request a new code.</p>
+    <p id="invalid" class="err" role="alert" hidden>Enter a full email address, like name@firm.com.</p>
+    <p class="muted sub">Enter your email and I'll send you a six-digit code. It works once and expires after 10 minutes.</p>
     <form method="post" action="/api/auth/request">
-      <label for="email">Email address</label>
-      <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
-      <button type="submit">Send code</button>
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="name@firm.com" required>
+      <button class="btn" type="submit">Send code</button>
     </form>
-
-    <p class="note">Your email address and the time you signed in are recorded so Henry can see who has read the write-ups.</p>
-    <p><a href="/">Back to the summary</a></p>
-  </main>
+    <p class="small muted signin-note">I keep a record of who signs in. Your address isn't shared or used for anything else.</p>
+  </div>
+</main>
 </body>
 </html>

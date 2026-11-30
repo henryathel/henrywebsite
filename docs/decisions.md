@@ -244,9 +244,9 @@ prefix and its role is denied writes to it, so a page deploy can't delete the po
 ## 24. The link-preview image is never a face
 
 LinkedIn shows `og:image` in link previews with no caption, so a generated face there
-would look like a photo of Henry. The preview image is the initials and name instead,
-drawn by `scripts/make-og-image.py` so it can be regenerated rather than edited by hand.
-On the page, the face has `alt="Henry Ashton"` and a visible caption saying it is
+would look like a photo of Henry. The preview image is the name and title instead, part
+of the site design. For the same reason, the page's structured data (JSON-LD) has no
+`image`: it would tell search engines the random face is a picture of Henry. On the page, the face has `alt="Henry Ashton"` and a visible caption saying it is
 generated, linked by `aria-describedby` so screen readers announce it too.
 
 ## 25. Faces from FLUX.1 [dev] with XLabs' realism LoRA, on Replicate
@@ -320,3 +320,15 @@ The repo and its Actions logs are public, so the address is a sensitive Terrafor
 variable with no default. Locally it is in the git-ignored `terraform.tfvars`. PR plans
 get it from the `NOTIFICATION_EMAIL` Actions secret, and plans redact it. Without it,
 every PR plan would show the alerts being removed.
+
+## 28. The site's font is served from the site
+
+The design uses Courier Prime, which Google Fonts would normally serve. The
+Content-Security-Policy allows styles and fonts only from the site itself
+(`default-src 'self'`, `style-src 'self'`), so the Google stylesheet would be blocked.
+Rather than loosen the policy, the three WOFF2 files used (regular, italic and bold, Latin
+subset, from the `@fontsource/courier-prime` 5.3.0 package) are in `site/assets/fonts/`
+with their SIL Open Font License, which allows redistribution. That also means no
+visitor's IP address goes to Google, which German courts have found to breach GDPR when
+fonts are loaded from Google without consent, and there is one less third party the site
+depends on. The same policy rules out inline `style` attributes, so the pages use classes.

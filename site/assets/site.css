@@ -1,88 +1,111 @@
-/* Placeholder styling until the real design arrives. No inline styles: the CSP forbids them. */
+/* Courier Prime (SIL Open Font License, fonts/OFL.txt), served from this site: the
+   Content-Security-Policy allows fonts and styles only from 'self', and no visitor's
+   address goes to a font host. Latin subset only. */
+@font-face { font-family: "Courier Prime"; font-style: normal; font-weight: 400; font-display: swap; src: url("/assets/fonts/courier-prime-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Courier Prime"; font-style: italic; font-weight: 400; font-display: swap; src: url("/assets/fonts/courier-prime-latin-400-italic.woff2") format("woff2"); }
+@font-face { font-family: "Courier Prime"; font-style: normal; font-weight: 700; font-display: swap; src: url("/assets/fonts/courier-prime-latin-700-normal.woff2") format("woff2"); }
+
+/* Layout: one narrow reading column, one typeface, no boxes. Hierarchy from weight and space. */
 :root {
   --bg: #fbfbfa;
-  --fg: #1d1d1b;
-  --muted: #5f5f5a;
-  --accent: #2b5fd9;
-  --rule: #e3e3de;
-  color-scheme: light dark;
+  --ink: #1b1f23;
+  --muted: #6a7178;
+  --rule: #e3e5e7;
+  --accent: #1d5f7a;
+  --font: "Courier Prime", "Courier New", Courier, monospace;
 }
-
 @media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #161615;
-    --fg: #ececea;
-    --muted: #a3a39d;
-    --accent: #8fb0ff;
-    --rule: #33332f;
-  }
+  :root:not([data-theme="light"]) { --bg: #121416; --ink: #e8eaec; --muted: #9aa1a8; --rule: #2a2e33; --accent: #7cbcd6; color-scheme: dark; }
 }
+:root[data-theme="dark"] { --bg: #121416; --ink: #e8eaec; --muted: #9aa1a8; --rule: #2a2e33; --accent: #7cbcd6; color-scheme: dark; }
 
 * { box-sizing: border-box; }
-
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; }
+img { max-width: 100%; }
+[hidden] { display: none !important; }
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 16px; top: 8px; background: var(--bg); padding: 6px 10px; z-index: 10; }
 body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--fg);
-  font: 1.0625rem/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--bg); color: var(--ink); font-family: var(--font);
+  font-size: 16px; line-height: 1.65;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 64px;
 }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.col { max-width: 660px; margin: 0 auto; }
 
-main {
-  max-width: 42rem;
-  margin: 0 auto;
-  padding: 3rem 1rem 4rem;
-}
 
-h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 0.5rem; }
-h2 { font-size: 1.25rem; margin: 2.5rem 0 0.5rem; }
-p, li { color: var(--fg); }
-.lede, .note { color: var(--muted); }
-a { color: var(--accent); }
-hr { border: 0; border-top: 1px solid var(--rule); margin: 2.5rem 0; }
+header.top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 40px 0 0; }
+header.top .home { font-weight: 600; color: var(--ink); text-decoration: none; }
+header.top nav a { font-size: 15px; }
 
-form { display: grid; gap: 0.75rem; max-width: 24rem; }
-label { font-weight: 600; }
-input[type="email"],
-input[type="text"] {
-  font: inherit;
-  padding: 0.6rem 0.75rem;
-  border: 1px solid var(--rule);
-  border-radius: 6px;
-  background: transparent;
-  color: inherit;
-}
-button {
-  font: inherit;
-  font-weight: 600;
-  padding: 0.6rem 1rem;
-  border: 0;
-  border-radius: 6px;
-  background: var(--accent);
-  color: var(--bg);
-  cursor: pointer;
-  justify-self: start;
-}
+.intro { display: flex; gap: 20px; align-items: flex-start; padding: 56px 0 8px; }
+.intro canvas, .intro img { width: 96px; height: 96px; border-radius: 50%; flex: none; display: block; }
+h1 { font-size: 30px; font-weight: 700; letter-spacing: 0; line-height: 1.2; margin: 0; }
+.tag { color: var(--muted); margin: 4px 0 0; }
+.cap { font-size: 13px; color: var(--muted); margin: 8px 0 0; }
 
-.notice {
-  padding: 0.6rem 0.75rem;
-  border-left: 3px solid var(--accent);
-  background: color-mix(in srgb, var(--accent) 8%, transparent);
-}
+p { margin: 0 0 16px; }
+.lead { padding-top: 24px; }
 
-#code {
-  max-width: 10rem;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.15em;
-}
+h2 { font-size: 16px; font-weight: 700; margin: 48px 0 12px; }
 
-.face { margin: 1.5rem 0; max-width: 16rem; }
-.face img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1;
-  object-fit: cover;
-  border-radius: 8px;
-  background: var(--rule);
-}
-.face figcaption { margin-top: 0.5rem; font-size: 0.875rem; color: var(--muted); }
+ul.plain { list-style: none; padding: 0; margin: 0; }
+ul.plain li { margin: 0 0 8px; }
+
+.job { margin: 0 0 24px; }
+.job .head { font-weight: 700; }
+.job .head span { font-weight: 400; color: var(--muted); }
+.job .when { font-size: 14px; color: var(--muted); }
+.job p { margin: 4px 0 4px; }
+.job a { font-size: 15px; }
+.job .tools { font-size: 14px; color: var(--muted); margin: 0 0 4px; }
+
+.small { font-size: 15px; }
+.muted { color: var(--muted); }
+footer { margin-top: 64px; font-size: 13px; color: var(--muted); }
+
+/* Sign-in */
+label { display: block; font-size: 15px; font-weight: 500; margin-bottom: 6px; }
+input[type="email"] { width: 100%; max-width: 360px; font: 16px var(--font); padding: 9px 12px; border: 1px solid var(--rule); border-radius: 6px; background: var(--bg); color: var(--ink); display: block; }
+.btn { font: 700 16px var(--font); color: var(--bg); background: var(--ink); border: 0; border-radius: 6px; padding: 9px 16px; cursor: pointer; margin-top: 12px; }
+.err { color: #b3261e; font-size: 15px; margin: 8px 0 0; }
+:root[data-theme="dark"] .err { color: #f2b8b5; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .err { color: #f2b8b5; } }
+
+/* Role page */
+.back { font-size: 15px; display: inline-block; padding-top: 56px; }
+.role-title { padding-top: 16px; }
+.meta { color: var(--muted); font-size: 15px; margin: 4px 0 0; }
+article h2 { font-size: 19px; margin: 40px 0 8px; }
+article h2:first-child { margin-top: 24px; }
+article ul { padding-left: 20px; margin: 0 0 16px; }
+article li { margin: 0 0 6px; }
+.flow { overflow-x: auto; margin: 8px 0 16px; }
+.flow svg { display: block; min-width: 560px; width: 100%; height: auto; }
+.flow text { font-family: var(--font); font-size: 12px; fill: var(--ink); }
+.flow .box { fill: none; stroke: var(--muted); }
+.flow .line { stroke: var(--muted); fill: none; }
+.flow .arrow { fill: var(--muted); }
+.flow .note { fill: var(--muted); font-size: 11px; }
+@media (max-width: 480px) { h1 { font-size: 27px; } .intro { gap: 14px; } .intro canvas { width: 72px; height: 72px; } }
+
+.notice { border-left: 3px solid var(--accent); padding-left: 12px; }
+.btn[disabled] { opacity: 0.6; cursor: progress; }
+.intro img { object-fit: cover; background: var(--rule); }
+
+/* Spacing that the page drafts set inline: the CSP forbids inline styles. */
+.page { padding-top: 56px; }
+.sub { margin-top: 8px; }
+.signin-note { margin-top: 24px; }
+.end { margin-top: 48px; }
+article { padding-top: 8px; }
+.list { padding-top: 32px; }
+.flow-caption { font-size: 15px; color: var(--muted); }
+
+/* The code page has two fields. */
+form label { margin-top: 16px; }
+input[type="text"] { width: 100%; max-width: 360px; font: 16px var(--font); padding: 9px 12px; border: 1px solid var(--rule); border-radius: 6px; background: var(--bg); color: var(--ink); display: block; letter-spacing: 0.2em; }
