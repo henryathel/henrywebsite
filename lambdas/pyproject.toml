@@ -14,7 +14,7 @@ dependencies = [
 dev = [
   "boto3==1.44.9",
   "boto3-stubs[dynamodb,sesv2,ssm]==1.44.9",
-  "moto[dynamodb,ses,sesv2,ssm]==5.2.5",
+  "moto[dynamodb,ses,sesv2,ssm]==5.2.6",
   "mypy==2.4.1",
   "pytest==9.2.0",
   "ruff==0.17.6",
