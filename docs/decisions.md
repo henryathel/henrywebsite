@@ -332,3 +332,17 @@ with their SIL Open Font License, which allows redistribution. That also means n
 visitor's IP address goes to Google, which German courts have found to breach GDPR when
 fonts are loaded from Google without consent, and there is one less third party the site
 depends on. The same policy rules out inline `style` attributes, so the pages use classes.
+
+## 29. After sign-in, back to the summary, shown as signed in
+
+Signing in used to land visitors on the write-ups index, a page they hadn't asked for. Now
+they return to the summary they came from, whose header shows "Signed in" and links the
+write-ups, and whose "Read more" links now open directly.
+
+The landing page can't tell by itself that someone is signed in: the CloudFront signed
+cookies are HttpOnly and scoped to `/roles/`, so neither the browser nor a script on `/`
+sees them, and widening them would send them with every request for no reason. So the
+verify function also sets `signed_in=1` on `/`, readable by script, with the same lifetime.
+It is only a display hint and grants nothing: CloudFront decides access to `/roles/*` from
+the signed cookies alone, so forging the hint just shows a "Signed in" label. It holds no
+email address. The landing page stays fully cacheable, as the check runs in the browser.

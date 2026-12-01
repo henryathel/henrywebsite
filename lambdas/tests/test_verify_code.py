@@ -38,6 +38,10 @@ def cookie_values(response: dict[str, Any]) -> dict[str, str]:
     return {name: value for name, value in pairs}
 
 
+def signed(response: dict[str, Any]) -> list[str]:
+    return [cookie for cookie in response["cookies"] if cookie.startswith("CloudFront-")]
+
+
 def from_cloudfront_b64(value: str) -> bytes:
     return base64.b64decode(value.translate(str.maketrans("-_~", "+=/")))
 
@@ -51,8 +55,9 @@ def test_correct_code_signs_in_once(signing_key: rsa.RSAPrivateKey) -> None:
     response = verify(code)
 
     assert response["statusCode"] == 303
-    assert location(response) == "/roles/"
-    for cookie in response["cookies"]:
+    assert location(response) == "/"
+    assert len(signed(response)) == 3
+    for cookie in signed(response):
         assert "Path=/roles/" in cookie
         assert "Max-Age=432000" in cookie
         assert "Secure" in cookie and "HttpOnly" in cookie and "SameSite=Lax" in cookie
@@ -81,12 +86,12 @@ def test_correct_code_signs_in_once(signing_key: rsa.RSAPrivateKey) -> None:
 @pytest.mark.parametrize("typed", ["482 913", "482-913", " 482913 "])
 def test_code_may_be_typed_with_separators(typed: str) -> None:
     issue()
-    assert location(verify(typed.replace(" ", "+"))) == "/roles/"
+    assert location(verify(typed.replace(" ", "+"))) == "/"
 
 
 def test_email_is_case_insensitive() -> None:
     issue()
-    assert location(verify("482913", email="Visitor%40EXAMPLE.com")) == "/roles/"
+    assert location(verify("482913", email="Visitor%40EXAMPLE.com")) == "/"
 
 
 def test_wrong_code_keeps_the_visitor_on_the_code_page() -> None:
@@ -132,3 +137,13 @@ def test_requests_that_bypass_cloudfront_are_refused() -> None:
     response = verify(code, secret="x" * 40)
     assert response["statusCode"] == 403
     assert visitors() == []
+
+
+def test_sign_in_sets_a_readable_hint_that_grants_nothing(signing_key: rsa.RSAPrivateKey) -> None:
+    response = verify(issue())
+
+    hints = [cookie for cookie in response["cookies"] if not cookie.startswith("CloudFront-")]
+    assert hints == ["signed_in=1; Path=/; Max-Age=432000; Secure; SameSite=Lax"]
+    # Readable by the landing page's script, and carries no address.
+    assert "HttpOnly" not in hints[0]
+    assert "visitor" not in hints[0]

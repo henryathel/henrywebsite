@@ -47,8 +47,8 @@ SNS). Every other region is denied. Design within this; don't plan on changing t
   - `POST /api/auth/verify` `{email, code}`: count the attempt atomically (at most 5 per
     code, not expired), compare the hash, then **conditionally delete** the code so it works
     once. On success, write to the visitor log, issue CloudFront signed cookies (valid 5
-    days) and redirect to `/roles/`. Wrong, expired, used and never-issued codes all get the
-    same response.
+    days) and redirect to `/`, which shows the visitor as signed in (`docs/decisions.md`
+    #29). Wrong, expired, used and never-issued codes all get the same response.
 - **Signing key** for the cookies: generate the key pair outside Terraform state if possible;
   store the private key in SSM Parameter Store (SecureString) or Secrets Manager; the public
   key goes in the CloudFront key group.
