@@ -60,3 +60,14 @@ def signed_cookies(resource: str, expires_at: int, path: str) -> list[str]:
         f"CloudFront-Signature={_cloudfront_b64(signature)}; {attributes}",
         f"CloudFront-Key-Pair-Id={key_pair_id}; {attributes}",
     ]
+
+
+def signed_in_hint() -> str:
+    """A cookie the landing page's script reads to show the visitor is signed in.
+
+    The signed cookies are HttpOnly and scoped to /roles/, so no page outside it can see
+    them. This one grants nothing: CloudFront checks only the signed cookies. It expires
+    with them, and holds no address.
+    """
+    max_age = required(settings().cookie_ttl_seconds, "COOKIE_TTL_SECONDS")
+    return f"signed_in=1; Path=/; Max-Age={max_age}; Secure; SameSite=Lax"

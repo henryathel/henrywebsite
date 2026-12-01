@@ -109,3 +109,6 @@ article { padding-top: 8px; }
 /* The code page has two fields. */
 form label { margin-top: 16px; }
 input[type="text"] { width: 100%; max-width: 360px; font: 16px var(--font); padding: 9px 12px; border: 1px solid var(--rule); border-radius: 6px; background: var(--bg); color: var(--ink); display: block; letter-spacing: 0.2em; }
+
+/* Sign-in status in the header (status.js). */
+header.top nav { font-size: 15px; color: var(--muted); }

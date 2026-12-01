@@ -12,7 +12,7 @@ from pydantic import ValidationError
 
 from auth.codes import code_hash, email_id
 from auth.config import required, settings
-from auth.cookies import signed_cookies
+from auth.cookies import signed_cookies, signed_in_hint
 from auth.http import Event, Response, code_page, forbidden, form_fields, from_cloudfront, redirect
 from auth.models import VerifyRequest
 from auth.store import record_visit, use_code
@@ -20,6 +20,8 @@ from auth.store import record_visit, use_code
 logger = logging.getLogger(__name__)
 
 PROTECTED_PREFIX = "/roles/"
+# Back to the summary, which then shows the visitor as signed in and links the write-ups.
+AFTER_SIGN_IN = "/"
 MAX_ATTEMPTS = 5  # guesses per code
 
 START_AGAIN_PAGE = "/login.html?expired=1"
@@ -55,4 +57,4 @@ def handler(event: Event, context: Any) -> Response:  # noqa: ANN401
         path=PROTECTED_PREFIX,
     )
     logger.info("signed in", extra={"email_id": who})
-    return redirect(PROTECTED_PREFIX, cookies)
+    return redirect(AFTER_SIGN_IN, [*cookies, signed_in_hint()])
