@@ -80,8 +80,10 @@ SNS). Every other region is denied. Design within this; don't plan on changing t
 
 ## Privacy and content rules
 
-- The current employer (Athelas Data) is **never named on public pages**, including titles,
-  metadata and structured data. It may appear on `/roles/*` only.
+- The current employer is **never named on public pages**, including titles, metadata and
+  structured data, nor anywhere in this public repo (commits, code, docs). It may appear on
+  `/roles/*` only, in the private content repo. The landing page calls it an "alternative
+  data startup".
 - `/roles/*` and `/login*` send `X-Robots-Tag: noindex` (CloudFront response headers policy).
 - No client names, datasets or internal system details from any employer.
 
