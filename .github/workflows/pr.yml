@@ -103,6 +103,11 @@ jobs:
           python-version: "3.12"
       - name: install
         run: uv venv && uv pip sync requirements-dev.txt
+      # sync installs exactly what the lock file lists without checking it is consistent,
+      # so a Dependabot bump that breaks a requirement (python-dateutil 4 under botocore's
+      # <3) would otherwise pass.
+      - name: check dependencies
+        run: uv pip check
       - name: ruff
         run: .venv/bin/ruff check . && .venv/bin/ruff format --check .
       - name: mypy
