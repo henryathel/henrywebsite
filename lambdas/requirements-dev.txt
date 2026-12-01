@@ -2,7 +2,7 @@ annotated-types==0.8.0
     # via pydantic
 ast-serialize==0.13.1
     # via mypy
-boto3==1.44.9
+boto3==1.44.13
     # via
     #   henrywebsite-auth (pyproject.toml)
     #   moto
