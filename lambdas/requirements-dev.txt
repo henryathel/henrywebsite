@@ -8,7 +8,7 @@ boto3==1.44.9
     #   moto
 boto3-stubs==1.44.9
     # via henrywebsite-auth (pyproject.toml)
-botocore==1.44.9
+botocore==1.44.13
     # via
     #   boto3
     #   moto
