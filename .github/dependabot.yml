@@ -17,8 +17,9 @@ updates:
       terraform:
         patterns: ["*"]
   # pyproject.toml pins the direct dependencies; the requirements files are generated from
-  # it by `uv pip compile` (see README), so Dependabot sees every pin as direct. Grouping
-  # keeps each month's bumps consistent; CI installs both lock files, so a bad set fails.
+  # it by `uv pip compile` (see README), so Dependabot sees every pin as direct and bumps
+  # transitive ones past what their dependants allow. Grouping keeps related bumps
+  # together, and CI's `uv pip check` fails an inconsistent set.
   - package-ecosystem: pip
     directory: /lambdas
     schedule:
@@ -26,3 +27,7 @@ updates:
     groups:
       python:
         patterns: ["*"]
+    ignore:
+      # botocore requires python-dateutil<3.
+      - dependency-name: python-dateutil
+        update-types: ["version-update:semver-major"]
