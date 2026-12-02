@@ -31,6 +31,11 @@ resource "aws_cloudfront_function" "viewer_request" {
 # Three policies with the same security headers. `noindex` also keeps search engines out
 # of the sign-in pages, the API and the protected write-ups; `no_store` stops browsers
 # keeping the random face, so each page load shows a new one.
+#
+# The others send `Cache-Control: no-cache` where the origin sent none (S3 objects have
+# none), so browsers revalidate each load and see a deploy as soon as CloudFront does;
+# unchanged files get a 304 from the edge. Not an override: the API's own `no-store`
+# stands. The edge still caches by the cache policy, and deploys invalidate it.
 locals {
   response_headers_policies = {
     security = { name = "${var.project}-security-headers", noindex = false, no_store = false }
@@ -46,7 +51,7 @@ resource "aws_cloudfront_response_headers_policy" "this" {
   comment = (
     each.value.noindex ? "Security headers plus X-Robots-Tag: noindex" :
     each.value.no_store ? "Security headers plus Cache-Control: no-store" :
-    "Security headers for every response"
+    "Security headers plus Cache-Control: no-cache"
   )
 
   security_headers_config {
@@ -104,14 +109,10 @@ resource "aws_cloudfront_response_headers_policy" "this" {
       }
     }
 
-    dynamic "items" {
-      for_each = each.value.no_store ? [1] : []
-
-      content {
-        header   = "Cache-Control"
-        value    = "no-store"
-        override = true
-      }
+    items {
+      header   = "Cache-Control"
+      value    = each.value.no_store ? "no-store" : "no-cache"
+      override = each.value.no_store
     }
   }
 }
