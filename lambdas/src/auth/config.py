@@ -18,6 +18,7 @@ class Settings(BaseModel):
     signing_key_parameter: str | None = None
     key_pair_id: str | None = None
     cookie_ttl_seconds: int | None = Field(default=None, gt=0)
+    ja4_token_key_parameter: str | None = None
 
 
 @cache

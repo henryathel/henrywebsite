@@ -15,7 +15,8 @@ should be one Henry can explain and defend in an interview.
 - **Visitor log**: every successful sign-in is recorded (email, time) so Henry can see who looked.
 
 The public pages (`index.html`, `login.html`, `login-code.html`, `404.html`,
-`frankfurt-bullshit/index.html`), `robots.txt`, `sitemap.xml` and assets are in `site/`. Real role pages live in the private content repo; `site/roles/` holds placeholders
+`frankfurt-bullshit/index.html`, `fingerprint/index.html`), `robots.txt`, `sitemap.xml` and
+assets are in `site/`. Real role pages live in the private content repo; `site/roles/` holds placeholders
 only. Pages must work under the Content-Security-Policy: no inline scripts or `style`
 attributes, and no third-party scripts, styles or fonts (`docs/decisions.md` #28).
 
@@ -56,6 +57,12 @@ SNS). Every other region is denied. Design within this; don't plan on changing t
   (hashed keys, TTL) and `visitors` table (email, timestamps). On-demand billing.
 - **SES**: verify the domain with DKIM. Note: new SES accounts are in the **sandbox** and can
   only send to verified addresses. Request production access before going live.
+- **Fingerprint page** (`/fingerprint`, `docs/decisions.md` #30, #31): on request, shows a
+  visitor what their connection and browser reveal. `POST /api/fingerprint/token` (third
+  Lambda in the `auth` module) returns a one-minute Ed25519-signed token, rate-limited per
+  IP, plus CloudFront's viewer headers (country, city, time zone, ASN, ISP, JA4). The
+  browser then calls the self-hosted JA4+ service at `ja4check.dissemble.me` directly
+  (allowed in the CSP's `connect-src`); nothing may proxy that call. Nothing is stored.
 - **Notification**: email to Henry on each new visitor, from the visitor table's stream via
   an EventBridge Pipe and SNS (`docs/decisions.md` #26).
 

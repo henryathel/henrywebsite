@@ -19,6 +19,7 @@ module "site" {
   api_origin_secret  = module.auth.origin_secret
   roles_key_group_id = module.auth.key_group_id
   face_function_arn  = module.faces.function_arn
+  ja4_service_origin = var.ja4_service_origin
 }
 
 module "faces" {
@@ -31,15 +32,16 @@ module "faces" {
 module "auth" {
   source = "./modules/auth"
 
-  project                = var.project
-  domain_name            = var.domain_name
-  zone_id                = module.site.zone_id
-  lambda_package         = "${path.root}/../lambdas/dist/auth.zip"
-  signing_public_key_pem = file("${path.root}/keys/cookie-signing-public.pem")
-  signing_key_parameter  = var.signing_key_parameter
-  code_ttl_minutes       = var.code_ttl_minutes
-  cookie_ttl_days        = var.cookie_ttl_days
-  ses_test_recipients    = var.ses_test_recipients
+  project                 = var.project
+  domain_name             = var.domain_name
+  zone_id                 = module.site.zone_id
+  lambda_package          = "${path.root}/../lambdas/dist/auth.zip"
+  signing_public_key_pem  = file("${path.root}/keys/cookie-signing-public.pem")
+  signing_key_parameter   = var.signing_key_parameter
+  ja4_token_key_parameter = var.ja4_token_key_parameter
+  code_ttl_minutes        = var.code_ttl_minutes
+  cookie_ttl_days         = var.cookie_ttl_days
+  ses_test_recipients     = var.ses_test_recipients
 }
 
 module "alerts" {

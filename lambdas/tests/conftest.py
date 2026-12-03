@@ -6,10 +6,10 @@ from typing import Any
 import boto3
 import pytest
 from cryptography.hazmat.primitives import serialization
-from cryptography.hazmat.primitives.asymmetric import rsa
+from cryptography.hazmat.primitives.asymmetric import ed25519, rsa
 from moto import mock_aws
 
-from auth import config, cookies, mailer, store
+from auth import config, cookies, ja4_token, mailer, store
 
 SECRET = "s" * 40
 SITE = "https://www.example.test"
@@ -21,7 +21,16 @@ def signing_key() -> rsa.RSAPrivateKey:
 
 
 @pytest.fixture
-def aws(monkeypatch: pytest.MonkeyPatch, signing_key: rsa.RSAPrivateKey) -> Iterator[None]:
+def ja4_key() -> ed25519.Ed25519PrivateKey:
+    return ed25519.Ed25519PrivateKey.generate()
+
+
+@pytest.fixture
+def aws(
+    monkeypatch: pytest.MonkeyPatch,
+    signing_key: rsa.RSAPrivateKey,
+    ja4_key: ed25519.Ed25519PrivateKey,
+) -> Iterator[None]:
     env = {
         "AWS_DEFAULT_REGION": "eu-north-1",
         "AWS_ACCESS_KEY_ID": "testing",
@@ -36,10 +45,19 @@ def aws(monkeypatch: pytest.MonkeyPatch, signing_key: rsa.RSAPrivateKey) -> Iter
         "SIGNING_KEY_PARAMETER": "/test/cookie-signing-key",
         "KEY_PAIR_ID": "K2TESTKEYPAIR",
         "COOKIE_TTL_SECONDS": "432000",
+        "JA4_TOKEN_KEY_PARAMETER": "/test/ja4-token-key",
     }
     for name, value in env.items():
         monkeypatch.setenv(name, value)
-    for cached in (config.settings, store._table, mailer._ses, cookies._ssm, cookies._private_key):
+    for cached in (
+        config.settings,
+        store._table,
+        mailer._ses,
+        cookies._ssm,
+        cookies._private_key,
+        ja4_token._ssm,
+        ja4_token._private_key,
+    ):
         cached.cache_clear()
 
     with mock_aws():
@@ -60,6 +78,14 @@ def aws(monkeypatch: pytest.MonkeyPatch, signing_key: rsa.RSAPrivateKey) -> Iter
         boto3.client("ssm").put_parameter(
             Name="/test/cookie-signing-key", Value=pem, Type="SecureString"
         )
+        ja4_pem = ja4_key.private_bytes(
+            serialization.Encoding.PEM,
+            serialization.PrivateFormat.PKCS8,
+            serialization.NoEncryption(),
+        ).decode()
+        boto3.client("ssm").put_parameter(
+            Name="/test/ja4-token-key", Value=ja4_pem, Type="SecureString"
+        )
         yield
 
 
@@ -73,6 +99,7 @@ def event(
     viewer: str = "198.51.100.7:51234",
     content_type: str = "application/x-www-form-urlencoded",
     encode: bool = True,
+    headers: dict[str, str] | None = None,
 ) -> dict[str, Any]:
     """An HTTP API payload 2.0 event as it arrives through CloudFront."""
     return {
@@ -82,6 +109,7 @@ def event(
             "content-type": content_type,
             "x-origin-verify": secret,
             "cloudfront-viewer-address": viewer,
+            **(headers or {}),
         },
         "queryStringParameters": query,
         "requestContext": {"http": {"method": method, "path": path}},

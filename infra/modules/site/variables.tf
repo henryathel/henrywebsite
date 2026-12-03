@@ -28,3 +28,13 @@ variable "face_function_arn" {
   description = "Viewer-request function that serves a random face at /img/henry-ashton.jpg."
   type        = string
 }
+
+variable "ja4_service_origin" {
+  description = "Origin of the JA4 fingerprint service, allowed in the CSP's connect-src."
+  type        = string
+
+  validation {
+    condition     = can(regex("^https://[a-z0-9.-]+$", var.ja4_service_origin))
+    error_message = "Must be an https origin with no path, e.g. https://ja4.example.com."
+  }
+}

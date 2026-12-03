@@ -46,13 +46,6 @@ resource "aws_apigatewayv2_stage" "default" {
   }
 }
 
-locals {
-  routes = {
-    "POST /api/auth/request" = "request"
-    "POST /api/auth/verify"  = "verify"
-  }
-}
-
 resource "aws_apigatewayv2_integration" "auth" {
   for_each = local.functions
 
@@ -64,11 +57,11 @@ resource "aws_apigatewayv2_integration" "auth" {
 
 resource "aws_apigatewayv2_route" "auth" {
   #checkov:skip=CKV_AWS_309:Public sign-in endpoints by design; access is controlled by the origin secret and rate limits.
-  for_each = local.routes
+  for_each = local.functions
 
   api_id    = aws_apigatewayv2_api.auth.id
-  route_key = each.key
-  target    = "integrations/${aws_apigatewayv2_integration.auth[each.value].id}"
+  route_key = each.value.route
+  target    = "integrations/${aws_apigatewayv2_integration.auth[each.key].id}"
 }
 
 resource "aws_lambda_permission" "api" {
@@ -78,5 +71,16 @@ resource "aws_lambda_permission" "api" {
   action        = "lambda:InvokeFunction"
   function_name = aws_lambda_function.auth[each.key].function_name
   principal     = "apigateway.amazonaws.com"
-  source_arn    = "${aws_apigatewayv2_api.auth.execution_arn}/*/*/api/auth/${each.key}"
+  source_arn    = "${aws_apigatewayv2_api.auth.execution_arn}/*/*${split(" ", each.value.route)[1]}"
+}
+
+# Routes used to be keyed by route ("POST /api/auth/request"); now by function name.
+moved {
+  from = aws_apigatewayv2_route.auth["POST /api/auth/request"]
+  to   = aws_apigatewayv2_route.auth["request"]
+}
+
+moved {
+  from = aws_apigatewayv2_route.auth["POST /api/auth/verify"]
+  to   = aws_apigatewayv2_route.auth["verify"]
 }
