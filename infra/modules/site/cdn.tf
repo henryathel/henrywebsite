@@ -82,6 +82,8 @@ resource "aws_cloudfront_response_headers_policy" "this" {
         "img-src 'self' data:",
         "style-src 'self'",
         "script-src 'self'",
+        # The fingerprint page calls the JA4 service directly (docs/decisions.md #30).
+        "connect-src 'self' ${var.ja4_service_origin}",
         "object-src 'none'",
         "base-uri 'self'",
         "form-action 'self'",
@@ -136,7 +138,18 @@ resource "aws_cloudfront_origin_request_policy" "api" {
   headers_config {
     header_behavior = "whitelist"
     headers {
-      items = ["CloudFront-Viewer-Address", "Content-Type"]
+      # Address: per-IP rate limits. The rest: what the fingerprint page shows a visitor
+      # about their own connection (country, city, time zone, network, CloudFront's JA4).
+      items = [
+        "CloudFront-Viewer-Address",
+        "Content-Type",
+        "CloudFront-Viewer-Country",
+        "CloudFront-Viewer-City",
+        "CloudFront-Viewer-Time-Zone",
+        "CloudFront-Viewer-ASN",
+        "CloudFront-Viewer-ISP",
+        "CloudFront-Viewer-JA4-Fingerprint",
+      ]
     }
   }
 

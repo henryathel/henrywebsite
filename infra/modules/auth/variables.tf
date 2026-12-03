@@ -23,6 +23,11 @@ variable "signing_public_key_pem" {
   type        = string
 }
 
+variable "ja4_token_key_parameter" {
+  description = "SSM SecureString parameter holding the Ed25519 key that signs JA4 service tokens (scripts/create-ja4-token-key.sh)."
+  type        = string
+}
+
 variable "signing_key_parameter" {
   description = "SSM SecureString parameter holding the private signing key. Created outside Terraform so the key never enters state."
   type        = string

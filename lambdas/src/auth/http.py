@@ -19,6 +19,11 @@ def _headers(event: Event) -> dict[str, str]:
     return headers
 
 
+def header(event: Event, name: str) -> str | None:
+    """A request header by its lower-case name."""
+    return _headers(event).get(name)
+
+
 def from_cloudfront(event: Event, origin_secret: str) -> bool:
     """True if the request came through our distribution, which adds a secret header.
 
@@ -80,3 +85,11 @@ def code_page(email: str, *, wrong: bool = False) -> str:
 
 def forbidden() -> Response:
     return {"statusCode": 403, "headers": {"Content-Type": "text/plain"}, "body": "Forbidden"}
+
+
+def json_response(status: int, body: dict[str, Any]) -> Response:
+    return {
+        "statusCode": status,
+        "headers": {"Content-Type": "application/json", "Cache-Control": "no-store"},
+        "body": json.dumps(body, separators=(",", ":")),
+    }

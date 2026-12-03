@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>What your browser gives away · Henry Ashton</title>
+<meta name="description" content="See the fingerprints your connection and browser leave on every website, and what can be inferred from them.">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/fingerprint.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<main id="main" class="col">
+  <header class="top"><a class="home" href="/">Henry Ashton</a></header>
+  <div class="page">
+    <h1>What your browser gives away</h1>
+    <p class="muted sub">Every website can see how your device opens a connection and how your browser draws and describes itself. Press the button to see yours, and what can be inferred from it.</p>
+    <p class="small muted">Nothing runs until you press it, and nothing is stored, apart from a one-hour counter of requests per IP address that stops abuse.</p>
+    <noscript><p class="err">This page needs JavaScript: that's what collects the browser details.</p></noscript>
+    <button id="run" class="btn" type="button">Show me</button>
+    <p id="status" class="small muted" role="status"></p>
+  </div>
+
+  <section id="results" hidden>
+    <h2>What this suggests</h2>
+    <ul id="inferences" class="inferences"></ul>
+
+    <h2>Your connection</h2>
+    <dl id="connection" class="facts"></dl>
+
+    <h2>Your browser</h2>
+    <dl id="browser" class="facts"></dl>
+  </section>
+
+  <p class="small muted end">TLS and TCP fingerprints come from my own <a href="https://github.com/FoxIO-LLC/ja4">JA4+</a> service, which only answers this page. JA4 is BSD-licensed. JA4H and JA4T are © FoxIO, used under the <a href="https://github.com/FoxIO-LLC/ja4/blob/main/LICENSE">FoxIO License 1.1</a> (non-commercial) and patent pending.</p>
+  <footer>Built on AWS with Terraform and GitHub Actions · <a href="https://github.com/henryathel/henrywebsite">Source on GitHub</a></footer>
+</main>
+</body>
+</html>

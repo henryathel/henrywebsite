@@ -15,6 +15,7 @@ locals {
   # Each function gets only the settings, and (below) the permissions, it uses.
   functions = {
     request = {
+      route       = "POST /api/auth/request"
       handler     = "auth.request_code.handler"
       description = "POST /api/auth/request: email a six-digit sign-in code"
       policy      = data.aws_iam_policy_document.request.json
@@ -24,6 +25,7 @@ locals {
       }
     }
     verify = {
+      route       = "POST /api/auth/verify"
       handler     = "auth.verify_code.handler"
       description = "POST /api/auth/verify: exchange a sign-in code for signed cookies"
       policy      = data.aws_iam_policy_document.verify.json
@@ -32,6 +34,16 @@ locals {
         SIGNING_KEY_PARAMETER = var.signing_key_parameter
         KEY_PAIR_ID           = aws_cloudfront_public_key.cookie_signing.id
         COOKIE_TTL_SECONDS    = tostring(var.cookie_ttl_days * 86400)
+      }
+    }
+    ja4-token = {
+      route       = "POST /api/fingerprint/token"
+      handler     = "auth.ja4_token.handler"
+      description = "POST /api/fingerprint/token: a one-minute token for the JA4 fingerprint service"
+      policy      = data.aws_iam_policy_document.ja4_token.json
+      environment = {
+        RATE_LIMITS_TABLE       = aws_dynamodb_table.rate_limits.name
+        JA4_TOKEN_KEY_PARAMETER = var.ja4_token_key_parameter
       }
     }
   }
@@ -118,6 +130,26 @@ data "aws_iam_policy_document" "verify" {
     sid       = "ReadSigningKey"
     actions   = ["ssm:GetParameter"]
     resources = ["arn:${data.aws_partition.current.partition}:ssm:${data.aws_region.current.region}:${data.aws_caller_identity.current.account_id}:parameter${var.signing_key_parameter}"]
+  }
+}
+
+data "aws_iam_policy_document" "ja4_token" {
+  statement {
+    sid       = "Logs"
+    actions   = ["logs:CreateLogStream", "logs:PutLogEvents"]
+    resources = ["${local.log_group_arn_prefix}-ja4-token:*"]
+  }
+
+  statement {
+    sid       = "CountRequests"
+    actions   = ["dynamodb:UpdateItem"]
+    resources = [aws_dynamodb_table.rate_limits.arn]
+  }
+
+  statement {
+    sid       = "ReadSigningKey"
+    actions   = ["ssm:GetParameter"]
+    resources = ["arn:${data.aws_partition.current.partition}:ssm:${data.aws_region.current.region}:${data.aws_caller_identity.current.account_id}:parameter${var.ja4_token_key_parameter}"]
   }
 }
 

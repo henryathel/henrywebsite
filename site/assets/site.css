@@ -112,3 +112,11 @@ input[type="text"] { width: 100%; max-width: 360px; font: 16px var(--font); padd
 
 /* Sign-in status in the header (status.js). */
 header.top nav { font-size: 15px; color: var(--muted); }
+
+/* Fingerprint page: label/value pairs that stack on narrow screens. */
+.facts { display: grid; grid-template-columns: minmax(9em, max-content) 1fr; gap: 6px 16px; margin: 0; }
+.facts dt { color: var(--muted); }
+.facts dd { margin: 0; overflow-wrap: anywhere; }
+@media (max-width: 520px) { .facts { grid-template-columns: 1fr; gap: 0; } .facts dd { margin-bottom: 10px; } }
+.inferences { padding-left: 20px; margin: 0; }
+.inferences li { margin: 0 0 8px; }

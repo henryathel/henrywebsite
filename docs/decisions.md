@@ -363,3 +363,20 @@ The page will get tokens that last about a minute from an `/api/` endpoint; Henr
 long-lived token comes from `scripts/mint-ja4-token.py`. A token can't be revoked on its
 own: rotating the key cancels all of them, and the service accepts several public keys so
 a rotation needs no downtime.
+
+## 31. The fingerprint page runs only when asked, and stores nothing
+
+`/fingerprint` reads the visitor's TLS, TCP and HTTP fingerprints and browser details
+(canvas, WebGL, fonts, screen and so on). Under PECR, reading information from a device
+needs consent unless it is strictly necessary for a service the user asked for. So nothing
+runs until the visitor presses "Show me": showing them their fingerprint is then the
+service they requested, and no consent banner is needed. Nothing is stored; the only trace
+is the hourly per-IP rate-limit counter that also protects sign-in.
+
+The inferences are simple rules in the page's script: the order of TCP options identifies
+the operating system's network stack independently of the user agent; a maximum segment
+size below 1460 (1440 over IPv6) suggests a tunnel; and CloudFront's time zone for the IP
+address, compared with the browser's, suggests a VPN or proxy. JA4H and JA4T are under
+FoxIO's non-commercial licence; the page credits FoxIO and links the licence, and the
+service answers only this page's tokens and Henry's own, so it is a personal demonstration
+rather than a service offered to others.

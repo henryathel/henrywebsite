@@ -58,6 +58,18 @@ variable "domain_name" {
   default     = "henryashton.dev"
 }
 
+variable "ja4_token_key_parameter" {
+  description = "SSM parameter holding the JA4 token signing key (scripts/create-ja4-token-key.sh)."
+  type        = string
+  default     = "/henrywebsite/ja4-token-signing-key"
+}
+
+variable "ja4_service_origin" {
+  description = "Origin of the JA4 fingerprint service, which the fingerprint page calls from the browser."
+  type        = string
+  default     = "https://ja4check.dissemble.me"
+}
+
 variable "signing_key_parameter" {
   description = "SSM parameter holding the cookie-signing private key (scripts/create-signing-key.sh)."
   type        = string
