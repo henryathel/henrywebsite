@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /roles/
+Disallow: /login
+Disallow: /api/
+
+Sitemap: https://www.henryashton.dev/sitemap.xml

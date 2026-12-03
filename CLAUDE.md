@@ -14,8 +14,8 @@ should be one Henry can explain and defend in an interview.
   visibly labelled as *not* a photo of Henry (see "Face image" below).
 - **Visitor log**: every successful sign-in is recorded (email, time) so Henry can see who looked.
 
-The public pages (`index.html`, `login.html`, `login-code.html`, `404.html`) and assets are in
-`site/`. Real role pages live in the private content repo; `site/roles/` holds placeholders
+The public pages (`index.html`, `login.html`, `login-code.html`, `404.html`,
+`frankfurt-bullshit/index.html`), `robots.txt`, `sitemap.xml` and assets are in `site/`. Real role pages live in the private content repo; `site/roles/` holds placeholders
 only. Pages must work under the Content-Security-Policy: no inline scripts or `style`
 attributes, and no third-party scripts, styles or fonts (`docs/decisions.md` #28).
 
