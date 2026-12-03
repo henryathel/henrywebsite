@@ -346,3 +346,20 @@ verify function also sets `signed_in=1` on `/`, readable by script, with the sam
 It is only a display hint and grants nothing: CloudFront decides access to `/roles/*` from
 the signed cookies alone, so forging the hint just shows a "Signed in" label. It holds no
 email address. The landing page stays fully cacheable, as the check runs in the browser.
+
+## 30. Tokens for the JA4 fingerprint service: Ed25519, verified but not minted there
+
+The planned fingerprint page (#38) shows visitors their TLS and TCP fingerprints, which come
+from a separate, self-hosted JA4+ service (`ja4check.dissemble.me`, in another AWS
+account). It must see the visitor's own connection, so the browser calls it directly; no
+proxy or Lambda can sit in between. To stop it being an open public API, it answers only
+requests carrying a token signed by this site.
+
+The tokens are compact JWS signed with Ed25519. The private key is created by
+`scripts/create-ja4-token-key.sh` straight into SSM (as the cookie key is), and the service
+is given only the public key, in `infra/keys/ja4-token-public.txt`. So the service can
+check tokens but never mint them, and no secret has to be copied between the two accounts.
+The page will get tokens that last about a minute from an `/api/` endpoint; Henry's own
+long-lived token comes from `scripts/mint-ja4-token.py`. A token can't be revoked on its
+own: rotating the key cancels all of them, and the service accepts several public keys so
+a rotation needs no downtime.
