@@ -1,14 +1,14 @@
-annotated-types==0.8.0
+annotated-types==0.9.0
     # via pydantic
 ast-serialize==0.13.1
     # via mypy
-boto3==1.44.17
+boto3==1.45.9
     # via
     #   henrywebsite-auth (pyproject.toml)
     #   moto
-boto3-stubs==1.44.16
+boto3-stubs==1.45.8
     # via henrywebsite-auth (pyproject.toml)
-botocore==1.44.17
+botocore==1.45.9
     # via
     #   boto3
     #   moto
@@ -23,7 +23,7 @@ charset-normalizer==3.5.3
     # via requests
 colorama==0.4.6 ; sys_platform == 'win32'
     # via pytest
-cryptography==50.0.2
+cryptography==51.0.1
     # via
     #   henrywebsite-auth (pyproject.toml)
     #   moto
@@ -33,7 +33,7 @@ docker==7.2.0
     # via moto
 email-validator==2.4.0
     # via henrywebsite-auth (pyproject.toml)
-idna==3.20
+idna==3.22
     # via
     #   email-validator
     #   requests
@@ -47,15 +47,15 @@ librt==0.17.0 ; platform_python_implementation != 'PyPy'
     # via mypy
 markupsafe==3.0.4
     # via werkzeug
-moto==5.2.6
+moto==5.2.7
     # via henrywebsite-auth (pyproject.toml)
-mypy==2.4.1
+mypy==2.5.0
     # via henrywebsite-auth (pyproject.toml)
-mypy-boto3-dynamodb==1.44.0
+mypy-boto3-dynamodb==1.45.0
     # via boto3-stubs
-mypy-boto3-sesv2==1.44.6
+mypy-boto3-sesv2==1.45.2
     # via boto3-stubs
-mypy-boto3-ssm==1.44.8
+mypy-boto3-ssm==1.45.0
     # via boto3-stubs
 mypy-extensions==1.2.0
     # via
@@ -75,7 +75,7 @@ pydantic==2.14.4
     # via henrywebsite-auth (pyproject.toml)
 pydantic-core==2.50.5
     # via pydantic
-pygments==2.21.0
+pygments==2.21.1
     # via pytest
 pytest==9.2.0
     # via henrywebsite-auth (pyproject.toml)
@@ -83,7 +83,7 @@ python-dateutil==2.9.0.post0
     # via botocore
 pywin32==312 ; sys_platform == 'win32'
     # via docker
-pyyaml==6.0.4
+pyyaml==6.0.5
     # via
     #   moto
     #   responses
@@ -94,9 +94,9 @@ requests==2.34.2
     #   responses
 responses==0.26.3
     # via moto
-ruff==0.17.6
+ruff==0.17.8
     # via henrywebsite-auth (pyproject.toml)
-s3transfer==0.19.3
+s3transfer==0.19.5
     # via boto3
 six==1.17.0
     # via python-dateutil
@@ -110,7 +110,7 @@ typing-extensions==4.16.0
     #   typing-inspection
 typing-inspection==0.4.5
     # via pydantic
-urllib3==2.8.0
+urllib3==2.8.1
     # via
     #   botocore
     #   docker
@@ -118,5 +118,5 @@ urllib3==2.8.0
     #   responses
 werkzeug==3.1.9
     # via moto
-xmltodict==1.0.4
+xmltodict==1.1.1
     # via moto

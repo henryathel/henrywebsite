@@ -5,19 +5,19 @@ description = "Email magic-link sign-in for henryashton.dev: issues CloudFront s
 requires-python = ">=3.12,<3.13"
 # Bundled into the Lambda package. boto3 is provided by the Lambda runtime.
 dependencies = [
-  "cryptography==50.0.2",
+  "cryptography==51.0.1",
   "email-validator==2.4.0",
   "pydantic==2.14.4",
 ]
 
 [project.optional-dependencies]
 dev = [
-  "boto3==1.44.17",
-  "boto3-stubs[dynamodb,sesv2,ssm]==1.44.16",
-  "moto[dynamodb,ses,sesv2,ssm]==5.2.6",
-  "mypy==2.4.1",
+  "boto3==1.45.9",
+  "boto3-stubs[dynamodb,sesv2,ssm]==1.45.8",
+  "moto[dynamodb,ses,sesv2,ssm]==5.2.7",
+  "mypy==2.5.0",
   "pytest==9.2.0",
-  "ruff==0.17.6",
+  "ruff==0.17.8",
 ]
 
 [tool.ruff]
